@@ -70,26 +70,19 @@ zig build test --summary all
 
 ## Extractor Usage Models
 
-Volt supports two extractor styles:
+Volt supports two extractor styles using the same types:
 
-- Handler parameters: `Json(T)`, `Query("name")`, `TypedQuery(T)`
-  - These expose `value` and `err` fields.
-- Manual extraction: `ExtractJson(T)`, `ExtractQuery("name")`, `ExtractTypedQuery(T)`
-  - These are called with `fromContext(ctx)` inside handler code and return an error union.
+- Handler parameters: `Json(T)`, `Query("name")`, `TypedQuery(T)`, `Header("name")`, `RouteParam("name")`, `WebSocket`
+- Manual extraction: call `init(ctx)` for the extractor inside handler code
 
 Handler-parameter example:
 
 ```zig
 fn createUser(ctx: volt.Context, body: volt.extract.Json(CreateUserRequest)) !volt.Response {
-    if (body.err) |err| {
+    const request = body.result catch |err| {
         return .text(ctx.request_allocator, .bad_request, @errorName(err), null);
-    }
-
-    const request = body.value orelse {
-        return .text(ctx.request_allocator, .bad_request, "Missing JSON body", null);
     };
 
-    defer body.deinit(ctx.request_allocator);
     _ = request;
     return .ok(ctx.request_allocator, null, null);
 }
@@ -99,12 +92,8 @@ Manual extraction example:
 
 ```zig
 fn createUserManual(ctx: volt.Context) !volt.Response {
-    const body = volt.extract.ExtractJson(CreateUserRequest).fromContext(ctx) catch |err| {
-        return .text(ctx.request_allocator, .bad_request, @errorName(err), null);
-    };
-
-    defer body.deinit(ctx.request_allocator);
-    _ = body.value;
+    const body = try volt.extract.Json(CreateUserRequest).init(ctx),
+    _ = body;
     return .ok(ctx.request_allocator, null, null);
 }
 ```

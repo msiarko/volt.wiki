@@ -11,22 +11,23 @@ Volt is a type-safe web library for Zig focused on explicit behavior, predictabl
 - [WebSocket Handling](https://github.com/msiarko/volt/wiki/WebSocket-Handling)
 - [Memory Model](https://github.com/msiarko/volt/wiki/Memory-Model)
 - [Error Handling](https://github.com/msiarko/volt/wiki/Error-Handling)
-- [Configuration](https://github.com/msiarko/volt/wiki/Configuration)
 - [Examples](https://github.com/msiarko/volt/wiki/Examples)
 - [Design Notes](https://github.com/msiarko/volt/wiki/Design-Notes)
 
 ## Core Ideas
 
 - Automatic extraction should reduce boilerplate, not remove control.
-- Handlers can choose automatic parameter injection (`Json`, `Query`, `TypedQuery`, etc.) or manual extraction from `Context` (`ExtractJson`, `ExtractQuery`, `ExtractTypedQuery`).
+- Handlers can choose automatic parameter injection (`Json`, `Query`, `TypedQuery`, etc.) or manual extraction from `Context` with `init(ctx)`.
 - Middleware is request-scoped and explicit about continuation through `next.run()`.
 - For lower-level protocol handling, handlers can use `ctx.request` directly.
 
 ## Extractor Modes
 
-- Handler-parameter extractors expose `value` and `err` fields.
-- Manual `Extract*` variants return error unions from `fromContext(ctx)` and expose non-optional extracted values.
-- `Header` and `RouteParam` are also available as aliases: `ExtractHeader` and `ExtractRouteParam`.
+- `Json(T)` exposes `result: JsonError!T`.
+- `Query("name")` exposes `result: QueryError!?[]const u8`.
+- `TypedQuery(T)` exposes `result: QueryError!?*T`.
+- `Header("name")` and `RouteParam("name")` expose `value: ?[]const u8`.
+- The same extractor types work in both modes: handler parameter injection or manual `init(ctx)` calls.
 
 ## Suggested Reading Order
 

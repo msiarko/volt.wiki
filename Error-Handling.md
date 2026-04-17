@@ -27,14 +27,14 @@ fn handler(ctx: volt.Context) !volt.Response {
 
 ## Extractor Errors
 
-Handler-parameter extractors expose errors via an `err` field.
-Manual `Extract*` variants return errors from `fromContext(ctx)`.
+Extractor errors are surfaced through `result` for `Json`, `Query`, `TypedQuery`, and `WebSocket`.
+The same behavior applies whether extractors are injected as handler parameters or called manually with `init(ctx)`.
 
 Examples:
 
-- `Json(T)` / `ExtractJson(T)` for invalid content type, missing body, read/parse failures, or allocation failures
-- `Query("name")` / `ExtractQuery("name")` for malformed percent-encoding or missing parameter (manual variant)
-- `TypedQuery(T)` / `ExtractTypedQuery(T)` for malformed encoded query input, allocation failures, or missing data (manual variant)
+- `Json(T)` for invalid content type, missing body, read/parse failures, or allocation failures
+- `Query("name")` for malformed percent-encoding or allocation failures
+- `TypedQuery(T)` for malformed encoded query input or allocation failures
 - `WebSocket` for upgrade-specific failures
 
 ## Recommendation

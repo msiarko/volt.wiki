@@ -13,7 +13,7 @@ fn websocketHandler(
     ws: volt.extract.WebSocket,
 ) !volt.Response {
     try ws.onConnected(handleConnection, .{ ctx, state });
-    return volt.webSocketResponse(ws);
+    return ws.intoResponse();
 }
 ```
 
@@ -22,6 +22,18 @@ Behavior:
 - Choosing the extractor opts into Volt's automatic upgrade behavior.
 - Upgrade validation and handshake happen as part of the extractor path.
 - This is the convenience path.
+
+You can also run the same extractor manually inside a handler body:
+
+```zig
+fn websocketHandlerManualExtractor(ctx: volt.Context, state: *AppState) !volt.Response {
+    _ = state;
+
+    const ws = try volt.extract.WebSocket.init(ctx); // 'ws' is a std.http.Server.WebSocket instance
+
+    _ = ws;
+}
+```
 
 ## Option 2: Manual Control Through Context
 
@@ -46,10 +58,8 @@ Use this path when you want to:
 
 The automatic extractor can return these WebSocket-specific errors:
 
-- `WebSocketUpgradeFailed`
 - `WebSocketKeyMissing`
 - `NotWebSocketUpgrade`
-- `WebSocketHandlerFailed`
 
 If you want full ownership of error handling, use the manual path through `ctx.request`.
 

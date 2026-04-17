@@ -18,15 +18,10 @@ const EchoRequest = struct {
 };
 
 fn echo(ctx: volt.Context, body: volt.extract.Json(EchoRequest)) !volt.Response {
-    if (body.err) |err| {
+    const request = body.result catch |err| {
         return volt.Response.text(ctx.request_allocator, .bad_request, @errorName(err), null);
-    }
-
-    const request = body.value orelse {
-        return volt.Response.text(ctx.request_allocator, .bad_request, "Missing JSON body", null);
     };
 
-    defer body.deinit(ctx.request_allocator);
     return volt.Response.text(ctx.request_allocator, .ok, request.message, null);
 }
 ```
@@ -35,13 +30,10 @@ fn echo(ctx: volt.Context, body: volt.extract.Json(EchoRequest)) !volt.Response 
 
 ```zig
 fn find(ctx: volt.Context, q: volt.extract.Query("q")) !volt.Response {
-    defer q.deinit(ctx.request_allocator);
-
-    if (q.err) |err| {
+    const value = q.result catch |err| {
         return volt.Response.text(ctx.request_allocator, .bad_request, @errorName(err), null);
-    }
+    } orelse "missing";
 
-    const value = q.value orelse "missing";
     return volt.Response.text(ctx.request_allocator, .ok, value, null);
 }
 ```
@@ -55,14 +47,11 @@ const Filters = struct {
 };
 
 fn list(ctx: volt.Context, filters_query: volt.extract.TypedQuery(Filters)) !volt.Response {
-    var filters = filters_query;
-    defer filters.deinit(ctx.request_allocator);
-
-    if (filters.err) |err| {
+    const filters = filters_query.result catch |err| {
         return volt.Response.text(ctx.request_allocator, .bad_request, @errorName(err), null);
-    }
+    } orelse return volt.Response.ok(ctx.request_allocator, null, null);
 
-    _ = filters.value;
+    _ = filters;
     return volt.Response.ok(ctx.request_allocator, null, null);
 }
 ```
@@ -87,6 +76,6 @@ try server.router.use(volt.middleware.ConsoleLogger);
 ```zig
 fn websocketHandler(ctx: volt.Context, ws: volt.extract.WebSocket) !volt.Response {
     try ws.onConnected(handleConnection, .{});
-    return volt.webSocketResponse(ws);
+    return ws.intoResponse();
 }
 ```

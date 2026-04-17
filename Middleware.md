@@ -46,8 +46,10 @@ try server.router.use(MyMiddleware);
 Inside `init(ctx)`, middleware can choose what to keep:
 
 - `ctx.request_allocator` for request-lifetime data
-- `ctx.server_allocator` for long-lived data
 - `ctx.io` for request/connection async I/O
+
+For long-lived middleware/application data, keep an allocator inside your app
+state and allocate through state instead of context.
 
 ## Example
 
