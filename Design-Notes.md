@@ -10,9 +10,9 @@ Volt uses automatic extraction, but it should not trap applications in a single 
 
 Most request handling can stay concise with automatic injection. When a handler needs custom branching, lower-level protocol handling, or custom error mapping, the same request data can be handled manually from `Context`.
 
-## Middleware Is Request-Scoped
+## Cross-Cutting Logic Is Explicit
 
-Middleware instances are created per request so state does not leak between requests by default. This keeps middleware behavior predictable and avoids hidden global reuse.
+Volt keeps request flow explicit in handlers instead of a middleware chain. Shared behavior like logging, timing, auth checks, and error mapping should be modeled as reusable functions or wrapper patterns called from handlers.
 
 ## Route Matching Is Deterministic
 

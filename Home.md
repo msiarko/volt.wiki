@@ -7,7 +7,6 @@ Volt is a type-safe web library for Zig focused on explicit behavior, predictabl
 - [Getting Started](https://github.com/msiarko/volt/wiki/Getting-Started)
 - [Routing](https://github.com/msiarko/volt/wiki/Routing)
 - [Extractors](https://github.com/msiarko/volt/wiki/Extractors)
-- [Middleware](https://github.com/msiarko/volt/wiki/Middleware)
 - [WebSocket Handling](https://github.com/msiarko/volt/wiki/WebSocket-Handling)
 - [Memory Model](https://github.com/msiarko/volt/wiki/Memory-Model)
 - [Error Handling](https://github.com/msiarko/volt/wiki/Error-Handling)
@@ -18,7 +17,6 @@ Volt is a type-safe web library for Zig focused on explicit behavior, predictabl
 
 - Automatic extraction should reduce boilerplate, not remove control.
 - Handlers can choose automatic parameter injection (`Json`, `Query`, `TypedQuery`, etc.) or manual extraction from `Context` with `init(ctx)`.
-- Middleware is request-scoped and explicit about continuation through `next.run()`.
 - For lower-level protocol handling, handlers can use `ctx.request` directly.
 
 ## Extractor Modes
@@ -34,8 +32,7 @@ Volt is a type-safe web library for Zig focused on explicit behavior, predictabl
 1. [Getting Started](https://github.com/msiarko/volt/wiki/Getting-Started)
 2. [Routing](https://github.com/msiarko/volt/wiki/Routing)
 3. [Extractors](https://github.com/msiarko/volt/wiki/Extractors)
-4. [Middleware](https://github.com/msiarko/volt/wiki/Middleware)
-5. [WebSocket Handling](https://github.com/msiarko/volt/wiki/WebSocket-Handling)
+4. [WebSocket Handling](https://github.com/msiarko/volt/wiki/WebSocket-Handling)
 
 ## Notes
 

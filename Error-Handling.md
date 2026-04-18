@@ -4,7 +4,7 @@ Volt tries to keep error behavior simple and visible.
 
 ## Default Fallback
 
-If a handler or middleware returns an unhandled error, Volt sends:
+If a handler returns an unhandled error, Volt sends:
 
 - status: `500 Internal Server Error`
 - body: `@errorName(err)` as plain text
@@ -13,7 +13,7 @@ This is the default fallback for unhandled application errors.
 
 ## Custom Error Mapping
 
-If you want different behavior, catch and map errors in your own handlers or middleware.
+If you want different behavior, catch and map errors in your own handlers.
 
 ```zig
 fn handler(ctx: volt.Context) !volt.Response {

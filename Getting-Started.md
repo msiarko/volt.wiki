@@ -102,4 +102,4 @@ fn createUserManual(ctx: volt.Context) !volt.Response {
 
 - [Routing](https://github.com/msiarko/volt/wiki/Routing) for handler registration and matching rules.
 - [Extractors](https://github.com/msiarko/volt/wiki/Extractors) for request data access.
-- [Middleware](https://github.com/msiarko/volt/wiki/Middleware) for cross-cutting behavior.
+- [Error Handling](https://github.com/msiarko/volt/wiki/Error-Handling) for fallback and mapping behavior.

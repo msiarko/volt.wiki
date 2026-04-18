@@ -65,12 +65,6 @@ fn show(ctx: volt.Context, id: volt.extract.RouteParam("id")) !volt.Response {
 }
 ```
 
-## Middleware Registration
-
-```zig
-try server.router.use(volt.middleware.ConsoleLogger);
-```
-
 ## WebSocket
 
 ```zig

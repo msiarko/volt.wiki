@@ -1,56 +1,21 @@
-# Middleware
+# Middleware (Removed)
 
-Volt middleware is request-scoped and explicit.
+Volt no longer includes a middleware system.
 
-## Model
+## Why this page exists
 
-- Middleware is registered by type, not instance.
-- A fresh middleware instance is created for each request.
-- Middleware decides whether to continue by calling `next.run()`.
-- Returning a response without calling `next.run()` short-circuits the chain.
+Older examples and links referenced middleware APIs such as `router.use(...)` and `volt.middleware.Next`.
+Those APIs were removed.
 
-## Middleware Contract
+## Recommended alternatives
 
-```zig
-const MyMiddleware = struct {
-    pub fn init(ctx: *volt.Context) !@This() {
-        _ = ctx;
-        return .{};
-    }
+- Keep cross-cutting logic in reusable helper functions called from handlers.
+- Use explicit wrapper functions around handler code for shared behavior (logging, timing, auth checks, error mapping).
+- Store long-lived services in application state and pass state to handlers.
+- Continue to use `ctx.request_allocator` for request-lifetime allocations.
 
-    pub fn handle(
-        self: *const @This(),
-        next: *const volt.middleware.Next,
-    ) !volt.Response {
-        _ = self;
-        return next.run();
-    }
+## Related docs
 
-    pub fn deinit(self: *@This(), allocator: std.mem.Allocator) void {
-        _ = allocator;
-        _ = self;
-    }
-};
-```
-
-`deinit` is optional. When present, Volt calls it before destroying the per-request middleware instance.
-
-## Registration
-
-```zig
-try server.router.use(MyMiddleware);
-```
-
-## Allocator Choice
-
-Inside `init(ctx)`, middleware can choose what to keep:
-
-- `ctx.request_allocator` for request-lifetime data
-- `ctx.io` for request/connection async I/O
-
-For long-lived middleware/application data, keep an allocator inside your app
-state and allocate through state instead of context.
-
-## Example
-
-See the built-in example implementation in [src/middlewares/console_logger.zig](https://github.com/msiarko/volt/search?q=src%2Fmiddlewares%2Fconsole_logger.zig&type=code).
+- [Getting Started](https://github.com/msiarko/volt/wiki/Getting-Started)
+- [Error Handling](https://github.com/msiarko/volt/wiki/Error-Handling)
+- [Design Notes](https://github.com/msiarko/volt/wiki/Design-Notes)
